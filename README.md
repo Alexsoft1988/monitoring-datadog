@@ -59,19 +59,7 @@ Si los resultados no aparecen inmediatamente, espera unos minutos y actualiza la
 5. Comparar la ejecución exitosa con la fallida.
 6. Modificar los tiempos de espera del workflow y comparar las duraciones.
 
-## 5. Preparar una demostración desde cero
-
-No hace falta borrar el repositorio ni desinstalar la GitHub App para repetir el laboratorio.
-
-1. En Datadog Explorer, establece un rango de tiempo corto, por ejemplo **Past 15 Minutes**, si está disponible.
-2. Conserva el filtro del repositorio `github.com/aldo2510/monitoring-datadog`.
-3. Ejecuta el workflow exitoso y luego el fallido durante la demostración.
-
-**Importante:** cambiar el rango de tiempo oculta las ejecuciones antiguas fuera de ese intervalo, pero no las elimina. Borrar una ejecución de GitHub Actions tampoco garantiza que desaparezca de Datadog. No desinstales la GitHub App ni deshabilites la cuenta solo para limpiar la vista.
-
-Si necesitas un historial completamente separado para otro grupo de alumnos, considera utilizar un repositorio de laboratorio nuevo y habilitarlo en Datadog.
-
-## 6. ¿Qué se observa?
+## 5. ¿Qué se observa?
 
 - Estado e historial de ejecuciones.
 - Duración del pipeline.
@@ -80,7 +68,7 @@ Si necesitas un historial completamente separado para otro grupo de alumnos, con
 
 Este laboratorio observa el proceso de CI de GitHub Actions. No configura APM ni instrumenta automáticamente la aplicación que pudiera construirse o desplegarse.
 
-## 7. Solución de problemas
+## 6. Solución de problemas
 
 - **La cuenta no está habilitada:** ve a **CI/CD Setup → GitHub Actions → Manage GitHub Accounts and Repositories** y pulsa **Enable Account**.
 - **No aparece el workflow en GitHub:** verifica que `.github/workflows/datadog-ci-visibility.yml` esté en la rama predeterminada y que GitHub Actions esté habilitado.
