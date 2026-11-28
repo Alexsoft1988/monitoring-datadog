@@ -1,63 +1,68 @@
 # Datadog CI Visibility con GitHub Actions
 
-Laboratorio práctico para visualizar ejecuciones de GitHub Actions en Datadog CI/CD Optimization (CI Visibility).
+Laboratorio práctico para observar ejecuciones de GitHub Actions desde Datadog CI/CD Optimization.
 
 ## ¿Qué incluye?
 
-- Un workflow de ejemplo con varios jobs y pasos medibles.
-- Ejecución manual mediante `workflow_dispatch`.
-- Un fallo intencional opcional para practicar diagnóstico.
-- Pasos para conectar la cuenta de GitHub con Datadog.
+- Un workflow con jobs de validación y empaquetado.
+- Ejecución manual desde GitHub Actions.
+- Un fallo opcional e intencional para practicar diagnóstico.
+- Instrucciones para configurar Datadog y revisar los resultados.
 
-> **Importante:** El workflow por sí solo no conecta GitHub con Datadog. Primero habilita el proveedor GitHub Actions desde la integración de Datadog. Para el método mediante GitHub App no necesitas una API key de Datadog ni un secreto de Datadog en este repositorio.
+> **Importante:** subir el workflow al repositorio no conecta automáticamente Datadog. Primero completa el asistente de configuración de CI/CD Optimization en Datadog. En la integración básica por GitHub App no hace falta añadir una API key de Datadog como secreto del repositorio.
 
-## 1. Conectar GitHub Actions a Datadog
+## 1. Configurar Datadog
 
-En Datadog:
+En la interfaz actual de Datadog, sigue este flujo:
 
-1. Abre **Integrations → GitHub**: https://app.datadoghq.com/integrations/github/
-2. Conecta o crea la GitHub App de Datadog para tu cuenta personal.
-3. Concede el permiso **Actions: Read only** y termina la instalación en GitHub.
-4. En Datadog abre **Software Delivery → CI/CD Optimization → Add a Pipeline Provider → GitHub**. En la interfaz anterior, ve a **Software Delivery → CI Visibility → Add a Pipeline Provider**.
-5. Habilita CI Visibility para tu cuenta o selecciona el repositorio `aldo2510/monitoring-datadog`.
-6. En GitHub, confirma que Actions esté habilitado en el repositorio.
+1. En el menú izquierdo, abre **Software Delivery**.
+2. Entra a **CI/CD Optimization**. Si aparece la pantalla de bienvenida **Bring full visibility into your CI**, pulsa **Get Started**.
+3. Abre la pestaña **CI/CD Setup**.
+4. En **Select features**, elige **Set up your CI provider**. Para este laboratorio no necesitas configurar **Code Coverage Setup** ni **Code Security Setup**.
+5. En **Select your CI provider**, selecciona la tarjeta **GitHub Actions**.
+6. Sigue las instrucciones que Datadog muestra a continuación para conectar tu cuenta/repositorio de GitHub y autorizar la integración. Acepta únicamente los permisos solicitados que correspondan a la integración oficial de Datadog.
+7. Si el asistente te pide seleccionar repositorios, habilita **aldo2510/monitoring-datadog**.
+8. Termina la configuración y vuelve a CI/CD Optimization para consultar los pipelines.
 
-La integración oficial recopila información sobre workflows, jobs y ejecuciones. Este laboratorio básico no requiere instalar un Datadog Agent en una VM.
+**Importante:** la pantalla de la tarjeta **GitHub Actions** es el paso de selección del proveedor, no una confirmación de que la integración ya quedó conectada. Completa los siguientes pasos del asistente.
 
-Documentación oficial: https://docs.datadoghq.com/continuous_integration/pipelines/github/
+Documentación oficial: [GitHub Actions CI Visibility](https://docs.datadoghq.com/continuous_integration/pipelines/github/).
 
-## 2. Ejecutar el laboratorio
+## 2. Ejecutar el workflow
 
-1. En GitHub abre la pestaña **Actions**.
-2. Selecciona **Datadog CI Visibility Lab**.
-3. Pulsa **Run workflow**.
-4. Para una ejecución exitosa, deja `demo_failure` en `false`.
-5. Para practicar el diagnóstico, vuelve a ejecutarlo con `demo_failure` en `true`. El job opcional fallará intencionalmente.
-6. En Datadog, vuelve a CI/CD Optimization / CI Visibility y busca el pipeline del repositorio.
+1. Abre el repositorio: https://github.com/aldo2510/monitoring-datadog
+2. Entra a la pestaña **Actions**.
+3. Selecciona **Datadog CI Visibility Lab**.
+4. Pulsa **Run workflow**.
+5. Para la primera ejecución, deja `demo_failure` en `false` y ejecuta el workflow.
+6. Cuando termine, repite la ejecución con `demo_failure` en `true`. El job opcional `Optional demo failure` fallará intencionalmente.
+7. Regresa a Datadog → **Software Delivery → CI/CD Optimization** y busca el pipeline de este repositorio.
 
-Los datos pueden tardar unos minutos en aparecer. Si no los ves, revisa la instalación de la GitHub App, el permiso de lectura de Actions y que CI Visibility esté habilitado para el repositorio.
+Los datos pueden tardar unos minutos en aparecer. Para ver una ejecución en Datadog, el proveedor debe estar configurado y la ejecución debe haberse completado después de habilitar la integración.
 
-## 3. Actividad para los alumnos
+## 3. Actividad sugerida para la clase
 
-1. Ejecutar un pipeline exitoso.
-2. Identificar workflow, jobs y duración.
-3. Ejecutar con `demo_failure=true` y localizar el job fallido.
-4. Comparar la ejecución fallida con la exitosa.
-5. Cambiar las pausas de demostración y observar el efecto en la duración.
+1. Ejecutar el pipeline sin fallos.
+2. Identificar el workflow, los jobs y su duración.
+3. Ejecutarlo con `demo_failure=true` y encontrar el job fallido.
+4. Comparar el resultado exitoso con el fallido.
+5. Modificar los tiempos de espera del workflow y comparar las duraciones observadas.
 
-## 4. Qué aporta Datadog y qué no
+## 4. ¿Qué se observa?
 
-- **CI Visibility:** visualiza ejecuciones, estados, duración y fallos de pipelines de GitHub Actions.
-- **No equivale a APM de la aplicación:** este ejercicio observa el CI, no instrumenta automáticamente la aplicación desplegada.
-- **No requiere claves de Datadog en GitHub Secrets** para la integración básica por GitHub App.
-- Algunas funciones y costes dependen del plan y la configuración de Datadog. Revisa el trial antes de habilitar funciones adicionales como el almacenamiento de logs.
+- Estado de las ejecuciones y los jobs.
+- Duración e historial de pipelines.
+- Fallos que permiten practicar troubleshooting.
+
+Este laboratorio observa el proceso de CI de GitHub Actions. No configura APM ni instrumenta automáticamente la aplicación que pudiera construirse o desplegarse.
 
 ## 5. Solución de problemas
 
-- **No aparece ningún pipeline:** revisa la GitHub App, el permiso Actions: Read only y que CI Visibility esté habilitado para el repositorio.
-- **No aparece el botón Run workflow:** confirma que el YAML está en `.github/workflows/` de la rama predeterminada y que Actions está habilitado.
-- **Quiero una ejecución exitosa:** usa `demo_failure=false`.
-- **El job demo-failure falla:** es el resultado esperado con `demo_failure=true`; ejecuta de nuevo con `false` para la siguiente actividad.
+- **No veo la tarjeta GitHub Actions:** confirma que estás en **Software Delivery → CI/CD Optimization → CI/CD Setup**, no en Code Coverage Setup o Code Security Setup.
+- **La tarjeta ya está seleccionada, pero no veo datos:** continúa el asistente hasta terminar la conexión; seleccionar la tarjeta no completa por sí solo la configuración.
+- **No aparece el workflow en GitHub:** verifica que el archivo `.github/workflows/datadog-ci-visibility.yml` esté en la rama predeterminada y que GitHub Actions esté habilitado.
+- **No aparece el pipeline en Datadog:** confirma que el repositorio quedó habilitado en la integración y ejecuta otra vez el workflow. Espera unos minutos.
+- **El job `Optional demo failure` falla:** es el resultado esperado con `demo_failure=true`. Usa `false` para una ejecución exitosa.
 
 ## Recursos
 
