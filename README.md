@@ -7,24 +7,27 @@ Laboratorio práctico para observar ejecuciones de GitHub Actions desde Datadog 
 - Un workflow con jobs de validación y empaquetado.
 - Ejecución manual desde GitHub Actions.
 - Un fallo opcional e intencional para practicar diagnóstico.
-- Instrucciones para configurar Datadog y revisar los resultados.
+- Pasos para conectar Datadog y consultar los resultados.
 
-> **Importante:** subir el workflow al repositorio no conecta automáticamente Datadog. Primero completa el asistente de configuración de CI/CD Optimization en Datadog. En la integración básica por GitHub App no hace falta añadir una API key de Datadog como secreto del repositorio.
+> **Importante:** subir el workflow al repositorio no conecta automáticamente Datadog. Para este laboratorio usamos la configuración de proveedor de CI de Datadog. En el flujo básico por GitHub App no hace falta añadir una API key de Datadog como secreto del repositorio.
 
 ## 1. Configurar Datadog
 
-En la interfaz actual de Datadog, sigue este flujo:
+En la interfaz actual de Datadog:
 
-1. En el menú izquierdo, abre **Software Delivery**.
-2. Entra a **CI/CD Optimization**. Si aparece la pantalla de bienvenida **Bring full visibility into your CI**, pulsa **Get Started**.
-3. Abre la pestaña **CI/CD Setup**.
-4. En **Select features**, elige **Set up your CI provider**. Para este laboratorio no necesitas configurar **Code Coverage Setup** ni **Code Security Setup**.
-5. En **Select your CI provider**, selecciona la tarjeta **GitHub Actions**.
-6. Sigue las instrucciones que Datadog muestra a continuación para conectar tu cuenta/repositorio de GitHub y autorizar la integración. Acepta únicamente los permisos solicitados que correspondan a la integración oficial de Datadog.
-7. Si el asistente te pide seleccionar repositorios, habilita **aldo2510/monitoring-datadog**.
-8. Termina la configuración y vuelve a CI/CD Optimization para consultar los pipelines.
+1. Abre **Software Delivery → CI/CD Optimization**.
+2. Entra en la pestaña **CI/CD Setup**.
+3. En **Select features**, elige **Set up your CI provider**.
+4. En **Select your CI provider**, selecciona **GitHub Actions**.
+5. En **Manage GitHub Accounts and Repositories**, localiza la cuenta `aldo2510` y pulsa **Enable Account**.
+6. Comprueba que el botón cambie a **Account Enabled**, como confirmación de que la cuenta quedó habilitada.
 
-**Importante:** la pantalla de la tarjeta **GitHub Actions** es el paso de selección del proveedor, no una confirmación de que la integración ya quedó conectada. Completa los siguientes pasos del asistente.
+En este punto, Datadog indica dos cosas importantes:
+
+- Solo se capturan las ejecuciones de pipelines realizadas después de habilitar el proveedor.
+- Los resultados históricos no se procesan retroactivamente.
+
+**No necesitas configurar Test Suite Setup para este laboratorio básico de CI Visibility.** La prioridad es ejecutar un pipeline nuevo y comprobar que Datadog recibe sus datos.
 
 Documentación oficial: [GitHub Actions CI Visibility](https://docs.datadoghq.com/continuous_integration/pipelines/github/).
 
@@ -35,10 +38,12 @@ Documentación oficial: [GitHub Actions CI Visibility](https://docs.datadoghq.co
 3. Selecciona **Datadog CI Visibility Lab**.
 4. Pulsa **Run workflow**.
 5. Para la primera ejecución, deja `demo_failure` en `false` y ejecuta el workflow.
-6. Cuando termine, repite la ejecución con `demo_failure` en `true`. El job opcional `Optional demo failure` fallará intencionalmente.
-7. Regresa a Datadog → **Software Delivery → CI/CD Optimization** y busca el pipeline de este repositorio.
+6. Espera a que finalice. Después vuelve a Datadog → **Software Delivery → CI/CD Optimization** y revisa los resultados.
+7. Si quieres practicar diagnóstico, vuelve a ejecutar el workflow con `demo_failure` en `true`. El job opcional `Optional demo failure` fallará intencionalmente.
 
-Los datos pueden tardar unos minutos en aparecer. Para ver una ejecución en Datadog, el proveedor debe estar configurado y la ejecución debe haberse completado después de habilitar la integración.
+Puedes dejar abierta la sección **Waiting for pipeline results** en Datadog mientras ejecutas el workflow. La página explica que solo aparecerán resultados nuevos después de habilitar el proveedor.
+
+Los datos pueden tardar unos minutos en aparecer. Si no los ves, confirma que el workflow terminó y que la cuenta sigue apareciendo como **Account Enabled**.
 
 ## 3. Actividad sugerida para la clase
 
@@ -58,11 +63,11 @@ Este laboratorio observa el proceso de CI de GitHub Actions. No configura APM ni
 
 ## 5. Solución de problemas
 
-- **No veo la tarjeta GitHub Actions:** confirma que estás en **Software Delivery → CI/CD Optimization → CI/CD Setup**, no en Code Coverage Setup o Code Security Setup.
-- **La tarjeta ya está seleccionada, pero no veo datos:** continúa el asistente hasta terminar la conexión; seleccionar la tarjeta no completa por sí solo la configuración.
+- **La cuenta no está habilitada:** vuelve a **CI/CD Setup → GitHub Actions → Manage GitHub Accounts and Repositories** y pulsa **Enable Account**.
 - **No aparece el workflow en GitHub:** verifica que el archivo `.github/workflows/datadog-ci-visibility.yml` esté en la rama predeterminada y que GitHub Actions esté habilitado.
-- **No aparece el pipeline en Datadog:** confirma que el repositorio quedó habilitado en la integración y ejecuta otra vez el workflow. Espera unos minutos.
+- **No aparece el pipeline en Datadog:** ejecuta una nueva ejecución después de habilitar la cuenta, espera unos minutos y vuelve a consultar CI/CD Optimization. Los datos anteriores a la activación no se procesan retroactivamente.
 - **El job `Optional demo failure` falla:** es el resultado esperado con `demo_failure=true`. Usa `false` para una ejecución exitosa.
+- **Datadog ofrece continuar a Test Setup:** puedes omitir ese paso para esta demo básica, porque aquí no configuramos métricas de pruebas ni cobertura.
 
 ## Recursos
 
